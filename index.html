@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vintage rugs at true scale</title>
+<meta name="claude:search" content="A scroll-driven 3D walkthrough of a living room concept for a vintage rug shop, styled like a printed catalogue with a beige editorial column beside the room. Scrolling moves the camera from the front door through the hallway and living room, and each real rug is laid on the floor at its exact listed size with name, price and dimensions. Visitors can swap in other rugs that fit each spot and switch on dimension lines and a one-metre grid.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500&family=Sorts+Mill+Goudy:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+<canvas id="c" aria-label="3D view of a home with vintage rugs laid at their true size"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<aside id="sheet">
+  <header class="top">
+    <a class="brand" href="https://thevintagerugshop.com" target="_blank" rel="noopener">The Vintage Rug Shop</a>
+    <span class="tag">Concept</span>
+  </header>
+  <div id="copy" aria-live="polite"></div>
+  <div id="product" aria-live="polite"></div>
+  <nav id="stops" aria-label="Rooms"></nav>
+</aside>
+
+<button id="dims" type="button" aria-pressed="false">Show dimensions</button>
+<p id="loading">Setting up the room</p>
+
+<!-- One spacer per camera stop. Their text is shown in the sheet when the stop is active. -->
+<main id="story">
+  <section class="stop" data-name="Arrival"><div class="panel">
+    <p class="kicker">Vintage rugs, true to size</p>
+    <h1>See every rug in a real room, at its real size</h1>
+    <p>Walk through a furnished home where each rug lies on the floor exactly as large as it is in our listing, beside a sofa, a doorway and a fireplace.</p>
+    <p class="hint">Scroll to step inside</p>
+  </div></section>
+  <section class="stop" data-name="Entry"><div class="panel">
+    <p class="kicker">The entry</p>
+    <h2>A runner at the door</h2>
+    <p>Judge it against the doorway, a standard 90 cm wide.</p>
+  </div></section>
+  <section class="stop" data-name="Hallway"><div class="panel">
+    <p class="kicker">The hallway</p>
+    <h2>A long runner</h2>
+    <p>The hall is 1.2 m wide and 4.5 m long. A good runner leaves a margin of floor along both sides.</p>
+  </div></section>
+  <section class="stop" data-name="Living room"><div class="panel">
+    <p class="kicker">The living room</p>
+    <h2>Seven by five and a half metres</h2>
+    <p>Furnished at true sizes: a 2.2 m sofa, two armchairs, a coffee table and a stone fireplace.</p>
+  </div></section>
+  <section class="stop" data-name="Under the sofa"><div class="panel">
+    <p class="kicker">The seating area</p>
+    <h2>Under the sofa</h2>
+    <p>The front legs rest on the rug, the classic way to anchor a seating group.</p>
+  </div></section>
+  <section class="stop" data-name="By the fire"><div class="panel">
+    <p class="kicker">By the fire</p>
+    <h2>A small rug at the hearth</h2>
+    <p>Small rugs are where photographs mislead the most. Here it lies beside the fireplace.</p>
+  </div></section>
+  <section class="stop" data-name="Reading nook"><div class="panel">
+    <p class="kicker">The reading nook</p>
+    <h2>A corner of its own</h2>
+    <p>A lounge chair, a floor lamp and a mid-size rug to set the corner apart.</p>
+  </div></section>
+  <section class="stop" data-name="Floor plan"><div class="panel">
+    <p class="kicker">The floor plan</p>
+    <h2>Every rug, measured</h2>
+    <p>Seen from above on a one-metre grid. Each rug matches its listed size.</p>
+    <ul class="planlist"></ul>
+    <p class="total"><span>All five rugs</span> <b class="plantotal"></b></p>
+  </div></section>
+</main>
+
+<section class="outro">
+  <div class="wrap">
+    <p class="kicker">How the sizes stay true</p>
+    <h2>Measured, not styled</h2>
+    <div class="cols">
+      <div><h3>One scale</h3><p>The whole home is built in metres. A rug is never resized for effect, so wherever the camera goes, it stays in proportion to the sofa and the door.</p></div>
+      <div><h3>The exact listing size</h3><p>The size in a rug's title is rounded, so "8 x 11" is really 8'0" x 10'8". Each rug uses the measured dimensions from its listing.</p></div>
+      <div><h3>Only rugs that fit</h3><p>Every spot has a maximum size, and only in-stock rugs that fit it are offered.</p></div>
+    </div>
+    <a class="btn" href="https://thevintagerugshop.com" target="_blank" rel="noopener">Shop all rugs</a>
+    <p class="note" id="source"></p>
+  </div>
+</section>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js"></script>
+<script type="module">
+  import('./js/main.js').then(() => {
+    document.getElementById('loading').remove();
+  }).catch((e) => {
+    document.getElementById('loading').textContent = '3D view could not start: ' + e.message;
+  });
+  fetch('data/products.json').then((r) => r.json()).then((d) => {
+    const day = new Date(d.fetchedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+    document.getElementById('source').textContent = `Names, prices (USD) and sizes from the shop's live listings on ${day}. Concept prototype with placeholder furniture.`;
+  });
+</script>
+</body>
+</html>

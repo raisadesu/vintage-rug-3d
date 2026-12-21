@@ -1,0 +1,121 @@
+/* Type and colour taken from thevintagerugshop.com theme:
+   headings Sorts Mill Goudy 400, body Raleway, small uppercase labels with wide tracking,
+   beige #F6F3EC, black, warm grey #82807B, hairlines #DDDAD3, square black-outline buttons. */
+:root {
+  color-scheme: light;
+  --beige: #f6f3ec;
+  --black: #000;
+  --ink: #2b2a27;
+  --gray: #82807b;
+  --line: #dddad3;
+  --stone: #bbb7b1;
+  --serif: "Sorts Mill Goudy", "Iowan Old Style", Georgia, serif;
+  --sans: Raleway, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --sheet: clamp(360px, 34vw, 500px);
+  --ease: cubic-bezier(.12, .67, .53, 1);
+}
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--beige); color: var(--ink); font: 15px/1.7 var(--sans); overflow-x: clip; }
+h1, h2, h3 { font-family: var(--serif); font-weight: 400; line-height: 1.08; margin: 0 0 .45em; color: var(--black); }
+h1 { font-size: clamp(34px, 3.4vw, 50px); }
+h2 { font-size: clamp(30px, 2.8vw, 42px); }
+h3 { font-size: 22px; }
+a { color: inherit; }
+.kicker, .tag, .btn, #dims, #product .lbl, #stops button, #card-lbl {
+  font-family: var(--sans); font-size: 11px; font-weight: 500; letter-spacing: .3em; text-transform: uppercase;
+}
+.kicker { color: var(--gray); margin: 0 0 18px; }
+button:focus-visible, a:focus-visible, select:focus-visible { outline: 1px solid var(--black); outline-offset: 3px; }
+
+/* the room: everything right of the sheet */
+#c { position: fixed; top: 0; left: var(--sheet); width: calc(100vw - var(--sheet)); height: 100vh; display: block; z-index: 0; }
+
+/* the editorial sheet */
+#sheet { position: fixed; z-index: 3; inset: 0 auto 0 0; width: var(--sheet); background: var(--beige); border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; padding: 30px clamp(28px, 3vw, 52px) 26px; overflow: hidden; }
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 22px; border-bottom: 1px solid var(--line); }
+.brand { font-family: var(--serif); font-size: 24px; text-decoration: none; color: var(--black); }
+.tag { color: var(--gray); }
+#copy { padding-top: clamp(28px, 6vh, 64px); transition: opacity .45s var(--ease), transform .45s var(--ease); }
+#copy.out { opacity: 0; transform: translateY(10px); }
+#copy p { margin: 0 0 .8em; max-width: 42ch; }
+#copy .hint { color: var(--gray); font-size: 13px; margin-top: 2em; }
+
+#product { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 24px; transition: opacity .45s var(--ease); }
+#product:empty { display: none; }
+#product.out { opacity: 0; }
+#product .name { font-family: var(--serif); font-size: 32px; line-height: 1; color: var(--black); margin: 0; }
+#product .origin { font-family: var(--serif); font-style: italic; color: var(--gray); font-size: 17px; margin: 6px 0 16px; }
+#product dl { margin: 0 0 18px; }
+#product dl div { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+#product dt { color: var(--gray); }
+#product dd { margin: 0; text-align: right; color: var(--black); }
+#product .note { font-size: 12px; color: var(--gray); margin: 0 0 18px; }
+#product .lbl { display: block; color: var(--gray); margin: 16px 0 4px; }
+#product select { width: 100%; min-height: 44px; font: 15px var(--sans); color: var(--black); background: transparent; border: 0; border-bottom: 1px solid var(--black); border-radius: 0; padding: 0 4px; cursor: pointer; }
+
+.btn, #dims { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 34px; border: 1px solid var(--black); background: transparent; color: var(--black); text-decoration: none; cursor: pointer; transition: background .25s ease-in-out, color .25s ease-in-out; }
+.btn:hover, #dims:hover, #dims[aria-pressed=true] { background: var(--black); color: #fff; }
+.btn.solid { background: var(--black); color: #fff; width: 100%; }
+.btn.solid:hover { opacity: .85; }
+
+.planlist { list-style: none; margin: 18px 0 0; padding: 0; }
+.planlist li { display: grid; grid-template-columns: minmax(0, 1fr) auto; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.planlist .where { grid-column: 1 / -1; font-size: 11px; letter-spacing: .25em; text-transform: uppercase; color: var(--gray); }
+.planlist .n { font-family: var(--serif); font-size: 19px; color: var(--black); }
+.planlist .s { color: var(--gray); font-size: 13px; }
+.planlist .p { grid-column: 2; grid-row: 2 / span 2; align-self: center; color: var(--black); }
+.total { display: flex; justify-content: space-between; margin-top: 12px; color: var(--black); }
+.total b { font-weight: 500; }
+
+/* stop index at the foot of the sheet */
+#product:not(:empty) ~ #stops { display: none; }
+#stops { margin-top: auto; display: flex; flex-wrap: wrap; gap: 2px 16px; padding-top: 18px; border-top: 1px solid var(--line); }
+#stops button { background: none; border: 0; padding: 6px 0; min-height: 32px; color: var(--stone); cursor: pointer; letter-spacing: .22em; font-size: 10px; }
+#stops button[aria-current=true] { color: var(--black); }
+
+#dims { position: fixed; z-index: 4; top: 24px; right: 28px; min-height: 44px; padding: 0 22px; background: #f6f3ecd9; backdrop-filter: blur(6px); }
+#dims[aria-pressed=true] { background: var(--black); }
+
+#loading { position: fixed; z-index: 2; left: calc(var(--sheet) + 32px); bottom: 28px; margin: 0; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: var(--gray); }
+
+/* measuring labels: hairline tags in the shop's black and beige */
+#labels span { position: fixed; z-index: 2; left: 0; top: 0; font: 500 11px/1 var(--sans); letter-spacing: .08em; white-space: nowrap; color: var(--black); background: var(--beige); border: 1px solid var(--black); padding: 5px 8px; opacity: 0; pointer-events: none; }
+
+/* the story is only scroll length; its text is shown in the sheet */
+#story { position: relative; z-index: 1; pointer-events: none; }
+.stop { min-height: 130vh; }
+.stop:first-child, .stop:last-child { min-height: 100vh; }
+.stop .panel { display: none; }
+
+/* closing band */
+.outro { position: relative; z-index: 4; background: var(--beige); border-top: 1px solid var(--line); padding: clamp(64px, 10vw, 128px) 20px; }
+.wrap { max-width: 1240px; margin: 0 auto; }
+.outro h2 { font-size: clamp(36px, 4vw, 52px); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; margin: 40px 0 48px; padding-top: 32px; border-top: 1px solid var(--line); }
+.cols p { margin: 0; max-width: 46ch; }
+.outro .note { font-size: 12px; color: var(--gray); margin-top: 32px; }
+
+@media (max-width: 760px) {
+  :root { --sheet: 100vw; }
+  #c { left: 0; width: 100vw; height: 54vh; }
+  #sheet { inset: 54vh 0 0 0; width: 100vw; border-right: 0; border-top: 1px solid var(--line); padding: 16px 20px 10px; overflow-y: auto; }
+  .top { position: fixed; top: 0; left: 0; right: 0; padding: 14px 20px; background: linear-gradient(#f6f3ecf2, #f6f3ec00); border: 0; }
+  .brand { font-size: 20px; }
+  .tag { display: none; }
+  #copy { padding-top: 4px; }
+  #copy p { font-size: 14px; margin-bottom: .5em; }
+  #copy .kicker { margin-bottom: 8px; }
+  h1 { font-size: 30px; } h2 { font-size: 27px; }
+  #product { margin-top: 12px; padding-top: 14px; }
+  #product .name { font-size: 26px; }
+  #product .origin, #product .note, #product dl div.pile { display: none; }
+  #product dl { margin-bottom: 12px; }
+  #stops { display: none; }
+  #dims { top: auto; bottom: calc(46vh + 12px); right: 12px; min-height: 40px; padding: 0 14px; font-size: 10px; }
+  #loading { left: 20px; bottom: auto; top: 50vh; }
+}
+@media (max-width: 760px) { #labels span { font-size: 9px; padding: 3px 4px; letter-spacing: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  #copy, #product { transition: none; }
+}
