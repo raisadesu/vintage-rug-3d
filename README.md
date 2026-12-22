@@ -1,8 +1,6 @@
 # Vintage rugs at true scale (prototype)
 
-Live preview (private Claude artifact): https://claude.ai/artifact/VSvd1qSTqJzwjRgsQL5j7j
-
-Keep this repository private: it contains The Vintage Rug Shop's product photos, names and prices.
+Live preview: https://raisadesu.github.io/vintage-rug-3d/
 
 A scroll-driven 3D walk from the front door through a hallway and living room. Real rugs from thevintagerugshop.com lie on the floor at their exact listed size.
 
